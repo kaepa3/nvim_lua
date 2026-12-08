@@ -283,6 +283,13 @@ require("lazy").setup({
         keys = {
             { "<leader>aa", "<cmd>Sidekick cli toggle<cr>", desc = "Toggle AI Chat (Antigravity)" },
             { "<leader>as", "<cmd>Sidekick cli send<cr>", mode = { "n", "v" }, desc = "Send to AI" },
+            {
+                "<leader>ag",
+                function()
+                    require("sidekick.cli").toggle({ name = "antigravity", focus = true })
+                end,
+                desc = "Sidekick Toggle Antigravity",
+            },
         },
         opts = {
             -- 1. AIへの指示（システムプロンプト）を日本語で固定する
